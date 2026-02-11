@@ -1,0 +1,125 @@
+/* Skills Page Styles */
+
+.skills-hero {
+    position: relative;
+    padding: 6rem 2rem 3rem;
+    text-align: center;
+}
+
+.skills-hero h1 {
+    font-size: 3.5rem;
+    color: var(--text-main);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 20px var(--neon-blue);
+    font-family: var(--font-heading);
+}
+
+.skills-hero p {
+    font-size: 1.2rem;
+    color: var(--neon-green);
+    font-family: var(--font-mono);
+}
+
+.skills-categories {
+    max-width: var(--container-width);
+    margin: 0 auto;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 3rem;
+}
+
+.skill-category {
+    background: var(--glass-bg);
+    border: var(--glass-border);
+    backdrop-filter: var(--backdrop-blur);
+    border-radius: 16px;
+    padding: 2.5rem;
+    transition: 0.4s;
+}
+
+.skill-category:hover {
+    transform: translateY(-5px);
+    border-color: var(--neon-purple);
+    box-shadow: 0 10px 30px rgba(188, 19, 254, 0.15);
+}
+
+.skill-category h2 {
+    color: var(--neon-blue);
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-size: 1.5rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    padding-bottom: 1rem;
+}
+
+.skill-category h2 i {
+    color: var(--neon-green);
+}
+
+.skill-bar-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.skill-item {
+    position: relative;
+}
+
+.skill-info {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+}
+
+.skill-label {
+    font-family: var(--font-mono);
+    color: var(--text-main);
+    font-size: 0.95rem;
+}
+
+.skill-percent {
+    font-family: var(--font-mono);
+    color: var(--neon-green);
+    font-size: 0.9rem;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 4px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-blue), var(--neon-purple));
+    border-radius: 4px;
+    width: 0;
+    /* Animated via JS */
+    position: relative;
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: width 1.5s cubic-bezier(0.1, 0.7, 1.0, 0.1);
+}
+
+.progress::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 2px;
+    height: 100%;
+    background: white;
+    box-shadow: 0 0 5px white;
+}
+
+@media (max-width: 768px) {
+    .skills-categories {
+        grid-template-columns: 1fr;
+    }
+}
